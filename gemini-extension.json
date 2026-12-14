@@ -1,0 +1,10 @@
+{
+  "name": "tensorust-sanctions-screening",
+  "version": "1.0.0",
+  "description": "Is a company on US restricted-party lists? MCP + UI",
+  "mcpServers": {
+    "tensorust-sanctions-screening": {
+      "httpUrl": "https://feed.tensorust.com/mcp"
+    }
+  }
+}

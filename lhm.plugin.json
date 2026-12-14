@@ -1,0 +1,328 @@
+{
+  "cloudEndpoint": "https://feed.tensorust.com/mcp",
+  "description": "Is a company on US restricted-party lists? MCP + UI. Screen a company name against the DoD 1260H, Section 889, FCC Covered List, UFLPA and BIOSECURE lists, with matches, list names and listing dates. The full server adds OFAC, UN, EU, UK, Canada and Australia screening, 50% ownership exposure, point-in-time checks and watchlist monitoring with a key.",
+  "homepage": "https://feed.tensorust.com/v1/checkout?offer=screen_year&channel=lobehub",
+  "identifier": "tensorust-sanctions-screening",
+  "name": "Sanctions Screening by Tensorust",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "check_name",
+      "title": "Check one company name (free)",
+      "description": "Free, no key: one company name against the five US lists (DoD 1260H, FAR Section 889, FCC Covered List, UFLPA Entity List, BIOSECURE), exact and near-exact name matches only, with each list, its listing date and the source document. screen_entities (key) adds batch screening, scored fuzzy matches with reasons, OFAC/BIS owners and 50% ownership exposure.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "One company name"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "title": "Check one company name (free)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "screen_entities",
+      "title": "Screen companies against US restricted lists",
+      "description": "Screen up to 100 names (companies or people). Each: decision hit/review/clear, scored matches with reasons, list names and dates, and ownership exposure with the path (OFAC 50% / BIS Affiliates Rule; with a global plan key also the EU and UK tests, and the OFAC SDN and non-SDN, UN, EU, UK, Canada and Australia sanctions lists).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entities": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string",
+                  "description": "ISO 3166 alpha-2, optional"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "person",
+                    "company"
+                  ]
+                },
+                "dob": {
+                  "type": "string",
+                  "description": "YYYY or YYYY-MM-DD, people"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0.8,
+            "maximum": 0.99
+          }
+        },
+        "required": [
+          "entities"
+        ]
+      },
+      "annotations": {
+        "title": "Screen companies against US restricted lists",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "kyb_check",
+      "title": "KYB check: a company, its owners and officers (global plans)",
+      "description": "Screens a company and its owners and officers against the OFAC SDN and non-SDN, UN Security Council, EU, UK, Canada and Australia sanctions lists and the US restricted lists, and tests known and declared ownership under the OFAC 50 Percent Rule (aggregated) and the EU and UK ownership-and-control rules (one owner, more than 50 percent, or control). Decision hit/review/clear with reasons. Up to 50 owners and officers. Global plan keys.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "owners": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "person",
+                    "company"
+                  ]
+                },
+                "pct": {
+                  "type": "number"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "dob": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "officers": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "dob": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "company"
+        ]
+      },
+      "annotations": {
+        "title": "KYB check: a company, its owners and officers (global plans)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "global_listed_on_date",
+      "title": "Was it on a global sanctions list on a date (Global Pro)",
+      "description": "Point-in-time on the global sanctions lists (OFAC, UN, EU, UK, Canada, Australia) from the change log recorded since 2026-12-14, one sealed evidence record per matched entry. Global Pro and platform keys.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "name",
+          "date"
+        ]
+      },
+      "annotations": {
+        "title": "Was it on a global sanctions list on a date (Global Pro)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ownership_exposure",
+      "title": "OFAC 50% / BIS Affiliates Rule exposure through ownership",
+      "description": "For a company: whether listed or covered owners hold 50% or more in aggregate (directly or through chains), each contributing owner, the path from the listed party with the source of each share, and the companies under it the same test covers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "title": "OFAC 50% / BIS Affiliates Rule exposure through ownership",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "listed_on_date",
+      "title": "Was it listed on a date (signed evidence)",
+      "description": "Point-in-time: was the company on any of these lists on a date (history from 2026-11-15), with an evidence record per hit: list, entry as it stood, dates in and out, release hashes, Ed25519 signature. Feed plans.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "name",
+          "date"
+        ]
+      },
+      "annotations": {
+        "title": "Was it listed on a date (signed evidence)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "watchlist_add",
+      "title": "Add companies to the watchlist",
+      "description": "Register up to 1,000 companies for monitoring; returns each one's baseline decision. Feed plans.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entities": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "entities"
+        ]
+      },
+      "annotations": {
+        "title": "Add companies to the watchlist",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "watchlist_alerts",
+      "title": "New hits on the watchlist since a cursor",
+      "description": "List changes, new companies under a watched entity, and Federal Register documents on the public inspection desk that name one, since the cursor. Keep next_cursor. Feed plans.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "annotations": {
+        "title": "New hits on the watchlist since a cursor",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "1.2.0",
+  "author": "Tensorust LLC",
+  "authorUrl": "https://tensorust.com",
+  "icon": "https://raw.githubusercontent.com/tensorust-ai/sanctions-screening-mcp/main/logo.png",
+  "tags": [
+    "sanctions",
+    "kyb",
+    "compliance",
+    "ofac",
+    "screening",
+    "mcp"
+  ]
+}

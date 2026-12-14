@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tensorust-sanctions-screening",
+  "displayName": "Sanctions Screening by Tensorust",
+  "description": "Is a company on US restricted-party lists? MCP + UI. Remote MCP server, free previews, keyed full access.",
+  "version": "1.0.0",
+  "logo": "logo.png",
+  "author": {
+    "name": "Tensorust LLC",
+    "url": "https://tensorust.com"
+  },
+  "homepage": "https://feed.tensorust.com/v1/checkout?offer=screen_year&channel=antigravity",
+  "repository": "https://github.com/tensorust-ai/sanctions-screening-mcp",
+  "license": "MIT",
+  "keywords": [
+    "sanctions",
+    "kyb",
+    "compliance",
+    "ofac",
+    "screening",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Is Hikvision on any US restricted-party list?",
+    "Screen these suppliers for sanctions: ...",
+    "Is this company covered by Section 889?"
+  ]
+}

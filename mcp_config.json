@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tensorust-sanctions-screening": {
+      "url": "https://feed.tensorust.com/mcp"
+    }
+  }
+}
